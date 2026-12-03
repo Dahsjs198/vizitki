@@ -1,0 +1,28 @@
+<svg class="logo-svg" viewBox="0 0 134 60" preserveAspectRatio="xMinYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- знак Sofi с вывески: контур зуба и буква S двойной линией -->
+    <path id="sf-tooth" d="M21 10C16 4 5 4 4 14 3 25 12 36 17 51 23 37 37 25 37 14 36 4 26 4 21 10Z"/>
+    <path id="sf-s" d="M29 17C26 12 14 12 14 19 14 26 28 25 28 33 28 41 15 41 12 36"/>
+    <mask id="sf-line" maskUnits="userSpaceOnUse" x="0" y="0" width="134" height="60">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#sf-tooth" stroke="#fff" stroke-width="3.6"/>
+        <use href="#sf-s" stroke="#fff" stroke-width="3.6"/>
+        <use href="#sf-tooth" stroke="#000" stroke-width="1.1"/>
+        <use href="#sf-s" stroke="#000" stroke-width="1.1"/>
+      </g>
+    </mask>
+    <!-- лёгкое свечение, как у букв с подсветкой на вывеске -->
+    <filter id="sf-glow" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+      <feFlood flood-color="#fff" flood-opacity=".45"/><feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="#fff" filter="url(#sf-glow)">
+    <rect width="44" height="60" mask="url(#sf-line)"/>
+    <text x="86" y="38" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="36" stroke="#fff" stroke-width=".5">Sofi</text>
+    <rect x="42" y="48.6" width="7" height="1.6" rx=".8"/>
+    <rect x="123" y="48.6" width="7" height="1.6" rx=".8"/>
+    <text x="86" y="52" text-anchor="middle" textLength="70" lengthAdjust="spacing" font-family="Onest, Arial, sans-serif" font-weight="700" font-size="7.4">DENTAL CLINIC</text>
+  </g>
+</svg>

@@ -1,0 +1,125 @@
+{
+  "slug": "sofi",
+  "demo": true,
+  "name": "Sofi",
+  "kind": "стоматология",
+  "city": "Талдыкорган",
+  "city_in": "Талдыкоргане",
+  "logo_icon": "tooth",
+  "logo_svg": "logo.svg",
+  "seo_title": "Sofi · стоматология в Талдыкоргане",
+  "seo_description": "Стоматология Sofi в Талдыкоргане: лечение кариеса, чистка, имплантация, брекеты, отбеливание. Гали Орманова, 2г. Пн–Пт 9:00–18:00, Сб 9:00–14:00. Запись в WhatsApp.",
+  "colors": {
+    "accent": "#A2742F",
+    "accent_soft": "#F4EBDC",
+    "canvas": "#2B3039"
+  },
+  "background": "ribs",
+  "ribs": {
+    "base": "#2B3039"
+  },
+  "bg_glow": "rgba(214,160,80,.26)",
+  "hero": {
+    "line1": "Здоровые зубы",
+    "line2": "и красивая улыбка.",
+    "image": "hero.png",
+    "image_alt": "3D-модель зубов",
+    "mobile_image": false,
+    "big_card": {
+      "icon": "heart",
+      "title": "Лечим без боли"
+    },
+    "cards": [
+      {
+        "icon": "tooth",
+        "title": "Удалим кариес",
+        "ask": "лечение кариеса"
+      },
+      {
+        "icon": "shield",
+        "title": "Поставим пломбу",
+        "ask": "пломба"
+      },
+      {
+        "icon": "sun",
+        "title": "Отбелим зубы",
+        "ask": "отбеливание"
+      },
+      {
+        "icon": "sparkle",
+        "title": "Почистим налёт",
+        "ask": "профессиональная чистка"
+      }
+    ]
+  },
+  "phone": "+7 701 451 61 71",
+  "whatsapp": "77014516171",
+  "whatsapp_text": "Здравствуйте! Хочу записаться на приём.",
+  "whatsapp_service_text": "Здравствуйте! Хочу записаться: {}.",
+  "instagram": "stomatologiya_sofi_tdk",
+  "hours": "Пн–Пт 9:00–18:00, Сб 9:00–14:00",
+  "rating": 4.8,
+  "reviews": 66,
+  "branches": [
+    {
+      "address": "ул. Гали Орманова, 2г",
+      "lat": 45.02047,
+      "lon": 78.367979,
+      "gis": "https://2gis.kz/almaty/firm/70000001080783088"
+    }
+  ],
+  "services_title": "Чем мы поможем",
+  "services": [
+    {
+      "icon": "tooth",
+      "title": "Лечение кариеса"
+    },
+    {
+      "icon": "sparkle",
+      "title": "Профессиональная чистка"
+    },
+    {
+      "icon": "shield",
+      "title": "Имплантация"
+    },
+    {
+      "icon": "smile",
+      "title": "Брекеты и элайнеры"
+    },
+    {
+      "icon": "sun",
+      "title": "Отбеливание"
+    },
+    {
+      "icon": "heart",
+      "title": "Детская стоматология"
+    }
+  ],
+  "why_title": "Почему пациенты выбирают Sofi",
+  "features": [
+    {
+      "icon": "calendar",
+      "title": "Работаем и в субботу"
+    },
+    {
+      "icon": "message",
+      "title": "Отвечаем в WhatsApp"
+    },
+    {
+      "icon": "heart",
+      "title": "Лечим бережно"
+    }
+  ],
+  "steps_title": "Как записаться",
+  "steps": [
+    {
+      "title": "Напишите в WhatsApp"
+    },
+    {
+      "title": "Приходите на осмотр"
+    },
+    {
+      "title": "Получите план лечения"
+    }
+  ]
+}

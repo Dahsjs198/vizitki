@@ -15,7 +15,7 @@ import json
 import sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
@@ -147,6 +147,25 @@ def make_marble(n: int = 1024, seed: int = 7, base=(201, 206, 209), vein=(165, 1
     return Image.fromarray(col.clip(0, 255).astype(np.uint8), "RGB")
 
 
+def make_ribs(n: int = 960, period: int = 24, seed: int = 3, base=(43, 48, 57)) -> Image.Image:
+    """Бесшовная текстура рифлёной панели (как полоса вывески): вертикальные рёбра с тенью и бликом."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    x = np.arange(n)
+    t = x % period
+    prof = 1.05 - 0.09 * t / period                      # свет слева: ребро чуть темнеет к правому краю
+    prof[t < 2] = 0.66                                    # тёмная канавка
+    prof[(t >= 2) & (t < 3)] = 1.18                       # блик на кромке
+    prof *= (1 + 0.025 * rng.standard_normal(n // period))[x // period]   # рёбра чуть разные
+    k = np.abs(np.fft.fftfreq(n)); k[0] = 1
+    gy = np.fft.ifft(k ** -0.9 * np.exp(2j * np.pi * rng.random(n))).real
+    gy = (gy - gy.mean()) / gy.std()                      # мягкие перепады вдоль рёбер (тоже бесшовно)
+    col = np.array(base, float)[None, None, :] * prof[None, :, None] * (1 + 0.025 * gy[:, None, None])
+    col += 1.4 * rng.standard_normal((n, n, 1))           # зерно
+    return Image.fromarray(col.clip(0, 255).astype(np.uint8), "RGB")
+
+
 def build_images(src: Path, dst: Path, bg: Image.Image | None = None) -> None:
     src_img = Image.open(src)
     if src_img.mode in ("RGBA", "LA") or "transparency" in src_img.info:
@@ -209,9 +228,12 @@ def main(only=None):
         dst = OUT / c["slug"]
         dst.mkdir(parents=True, exist_ok=True)
         bg = None
+        hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
         if c.get("background") == "marble":          # фон-мрамор, как на вывеске клиента
-            hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
             bg = make_marble(**{k: hexrgb(v) for k, v in c.get("marble", {}).items()})  # base / vein / light
+        elif c.get("background") == "ribs":          # рифлёная панель, как полоса вывески
+            bg = make_ribs(**{k: hexrgb(v) for k, v in c.get("ribs", {}).items()})      # base
+        if bg:
             bg.save(dst / "bg.webp", "WEBP", quality=82, method=6)
         build_images(cfg.parent / c["hero"]["image"], dst, bg)
         # логотип клиента: SVG вставляется прямо в страницу (так в нём работают шрифты страницы)
@@ -228,6 +250,19 @@ def main(only=None):
         built.append((c["slug"], page_url or str(dst / "index.html")))
     for slug, where in built:
         print(f"{slug}: {where}")
+
+    # страница 404: если к ссылке что-то прилипло при копировании (…/dentalika/Тексты), ведём на сайт клиента
+    slugs = sorted((d.name for d in OUT.iterdir() if (d / "index.html").exists()), key=len, reverse=True)
+    root = urlparse(base).path.rstrip("/") if base else ""
+    (OUT / "404.html").write_text(
+        '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Страница не найдена</title><script>'
+        '(function(){var slugs=' + json.dumps(slugs) + ',root=' + json.dumps(root) + ';'
+        'var rest=decodeURIComponent(location.pathname).slice(root.length).replace(/^[/]+/,"").toLowerCase();'
+        'for(var i=0;i<slugs.length;i++){if(rest.indexOf(slugs[i])===0){location.replace(root+"/"+slugs[i]+"/");return}}})();'
+        '</script></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#F3F2ED;'
+        'font:500 18px/1.5 system-ui,sans-serif;color:#132120"><p>Страница не найдена</p></body></html>',
+        encoding="utf-8")
 
     # локальный список всех собранных сайтов (не публикуется: лежит вне docs/)
     items = "".join(
