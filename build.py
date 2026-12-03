@@ -1,7 +1,11 @@
 """Собирает сайты-визитки из одного шаблона.
 
-    python build.py            # все клиенты из clients/
-    python build.py hollywood  # только один
+    python build.py            # все клиенты из clients/, кроме закреплённых
+    python build.py hollywood  # только один (закреплённый тоже: если назвать явно)
+
+Новый клиент: скопировать папку clients/_шаблон в clients/<slug>, заполнить client.json.
+Закреплённые сайты (уже отправлены клиенту) перечислены в site.json → "locked":
+правки шаблона их не меняют, пока не пересобрать их явно по имени.
 
 Данные клиента: clients/<slug>/client.json (+ картинка hero.png рядом).
 Готовый сайт:   docs/<slug>/index.html — эту папку раздаёт GitHub Pages.
@@ -192,9 +196,15 @@ def main(only=None):
         encoding="utf-8")
 
     built = []
+    locked = set(site.get("locked", []))
     for cfg in sorted(CLIENTS.glob("*/client.json")):
+        if cfg.parent.name.startswith("_"):          # _шаблон: заготовка, а не сайт
+            continue
         c = json.loads(cfg.read_text(encoding="utf-8"))
         if only and c["slug"] not in only:
+            continue
+        if not only and c["slug"] in locked:
+            print(f"{c['slug']}: закреплён, не трогаю (пересобрать: python build.py {c['slug']})")
             continue
         dst = OUT / c["slug"]
         dst.mkdir(parents=True, exist_ok=True)

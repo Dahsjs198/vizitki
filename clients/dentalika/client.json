@@ -1,0 +1,129 @@
+{
+  "slug": "dentalika",
+  "demo": true,
+  "name": "Dentalika",
+  "kind": "стоматологическая клиника",
+  "city": "Талдыкорган",
+  "city_in": "Талдыкоргане",
+  "logo_icon": "tooth",
+  "seo_title": "Dentalika · стоматология в Талдыкоргане",
+  "seo_description": "Стоматология Dentalika в Талдыкоргане: лечение кариеса, чистка, имплантация, брекеты, отбеливание. Два филиала: Жансугурова, 114 и Назарбаева, 54. Запись в WhatsApp.",
+  "colors": {
+    "accent": "#1E6E8C",
+    "accent_soft": "#E2F0F5"
+  },
+  "hero": {
+    "line1": "Лечим зубы",
+    "line2": "бережно и без боли.",
+    "image": "hero.png",
+    "image_alt": "3D-модель зубов",
+    "mobile_image": false,
+    "big_card": {
+      "icon": "pin",
+      "title": "Два филиала в городе"
+    },
+    "cards": [
+      {
+        "icon": "tooth",
+        "title": "Удалим кариес",
+        "ask": "лечение кариеса"
+      },
+      {
+        "icon": "shield",
+        "title": "Поставим пломбу",
+        "ask": "пломба"
+      },
+      {
+        "icon": "sun",
+        "title": "Отбелим зубы",
+        "ask": "отбеливание"
+      },
+      {
+        "icon": "sparkle",
+        "title": "Почистим налёт",
+        "ask": "профессиональная чистка"
+      }
+    ]
+  },
+  "phone": "+7 7282 24 46 33",
+  "whatsapp": "77712398081",
+  "whatsapp_text": "Здравствуйте! Хочу записаться на приём.",
+  "whatsapp_service_text": "Здравствуйте! Хочу записаться: {}.",
+  "instagram": "dentalika_taldykorgan",
+  "hours": "Пн–Пт 9:00–18:00, Сб 9:00–13:00",
+  "rating": 4.7,
+  "reviews": 14,
+  "branches": [
+    {
+      "address": "ул. Жансугурова, 114",
+      "lat": 45.013019,
+      "lon": 78.373499,
+      "gis": "https://2gis.kz/almaty/firm/70000001080354513"
+    },
+    {
+      "address": "просп. Назарбаева, 54",
+      "lat": 45.017355,
+      "lon": 78.374346,
+      "gis": "https://2gis.kz/almaty/firm/70000001080645075"
+    }
+  ],
+  "map_zoom": 15,
+  "services_title": "Чем мы поможем",
+  "services": [
+    {
+      "icon": "tooth",
+      "title": "Лечение кариеса"
+    },
+    {
+      "icon": "sparkle",
+      "title": "Профессиональная чистка"
+    },
+    {
+      "icon": "shield",
+      "title": "Имплантация"
+    },
+    {
+      "icon": "smile",
+      "title": "Брекеты и элайнеры"
+    },
+    {
+      "icon": "sun",
+      "title": "Отбеливание"
+    },
+    {
+      "icon": "heart",
+      "title": "Детская стоматология"
+    }
+  ],
+  "why_title": "Почему пациенты выбирают Dentalika",
+  "features": [
+    {
+      "icon": "pin",
+      "title": "Два филиала"
+    },
+    {
+      "icon": "calendar",
+      "title": "Работаем и в субботу"
+    },
+    {
+      "icon": "message",
+      "title": "Отвечаем в WhatsApp"
+    },
+    {
+      "icon": "heart",
+      "title": "Лечим бережно"
+    }
+  ],
+  "steps_title": "Как записаться",
+  "steps": [
+    {
+      "title": "Напишите в WhatsApp"
+    },
+    {
+      "title": "Приходите на осмотр"
+    },
+    {
+      "title": "Получите план лечения"
+    }
+  ]
+}

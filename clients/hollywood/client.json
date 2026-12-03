@@ -26,6 +26,7 @@
     "line2": "без боли и страха.",
     "image": "hero.png",
     "image_alt": "3D-модель зубов",
+    "mobile_image": false,
     "big_card": {
       "icon": "heart",
       "title": "Лечим без боли"

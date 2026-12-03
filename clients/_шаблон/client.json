@@ -1,0 +1,122 @@
+{
+  "slug": "латиницей-без-пробелов",
+  "demo": true,
+  "name": "Название",
+  "kind": "стоматологическая клиника",
+  "city": "Талдыкорган",
+  "city_in": "Талдыкоргане",
+  "logo_icon": "tooth",
+  "seo_title": "Название · стоматология в Талдыкоргане",
+  "seo_description": "Одно-два предложения для Google и превью ссылки: что делаете, где, как записаться.",
+  "colors": {
+    "accent": "#1E6E8C",
+    "accent_soft": "#E2F0F5"
+  },
+  "hero": {
+    "line1": "Первая строка заголовка",
+    "line2": "вторая строка курсивом.",
+    "image": "hero.png",
+    "image_alt": "3D-модель зубов",
+    "mobile_image": false,
+    "big_card": {
+      "icon": "heart",
+      "title": "Лечим без боли"
+    },
+    "cards": [
+      {
+        "icon": "tooth",
+        "title": "Удалим кариес",
+        "ask": "лечение кариеса"
+      },
+      {
+        "icon": "shield",
+        "title": "Поставим пломбу",
+        "ask": "пломба"
+      },
+      {
+        "icon": "sun",
+        "title": "Отбелим зубы",
+        "ask": "отбеливание"
+      },
+      {
+        "icon": "sparkle",
+        "title": "Почистим налёт",
+        "ask": "профессиональная чистка"
+      }
+    ]
+  },
+  "phone": "+7 777 000 00 00",
+  "whatsapp": "77770000000",
+  "whatsapp_text": "Здравствуйте! Хочу записаться на приём.",
+  "whatsapp_service_text": "Здравствуйте! Хочу записаться: {}.",
+  "instagram": "",
+  "hours": "Пн–Пт 9:00–18:00, Сб 9:00–13:00",
+  "rating": 5.0,
+  "reviews": 10,
+  "branches": [
+    {
+      "address": "ул. Улица, 1",
+      "lat": 45.0155,
+      "lon": 78.375,
+      "gis": "https://2gis.kz/almaty/firm/ID"
+    }
+  ],
+  "services_title": "Чем мы поможем",
+  "services": [
+    {
+      "icon": "tooth",
+      "title": "Лечение кариеса"
+    },
+    {
+      "icon": "sparkle",
+      "title": "Профессиональная чистка"
+    },
+    {
+      "icon": "shield",
+      "title": "Имплантация"
+    },
+    {
+      "icon": "smile",
+      "title": "Брекеты и элайнеры"
+    },
+    {
+      "icon": "sun",
+      "title": "Отбеливание"
+    },
+    {
+      "icon": "heart",
+      "title": "Детская стоматология"
+    }
+  ],
+  "why_title": "Почему пациенты выбирают нас",
+  "features": [
+    {
+      "icon": "calendar",
+      "title": "Удобный график"
+    },
+    {
+      "icon": "pin",
+      "title": "Удобный адрес"
+    },
+    {
+      "icon": "message",
+      "title": "Отвечаем в WhatsApp"
+    },
+    {
+      "icon": "heart",
+      "title": "Лечим бережно"
+    }
+  ],
+  "steps_title": "Как записаться",
+  "steps": [
+    {
+      "title": "Напишите в WhatsApp"
+    },
+    {
+      "title": "Приходите на осмотр"
+    },
+    {
+      "title": "Получите план лечения"
+    }
+  ]
+}

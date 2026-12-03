@@ -261,6 +261,8 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
   .wa-float{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:center}
 }
 @media (max-width:600px){.go span{display:none}}
+/* картинку первого экрана можно убрать с телефона: "hero": {"mobile_image": false} */
+@media (max-width:900px){.no-img-m .hero-img{display:none}.no-img-m .hero-copy{margin-bottom:16px}}
 </style>
 </head>
 <body>
@@ -281,7 +283,7 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero{% if c.hero.mobile_image is defined and not c.hero.mobile_image %} no-img-m{% endif %}">
   <div class="stage">
     {# орбита карусели: эллипс с центром 720,620 и радиусами 380×120 (те же числа в скрипте внизу) #}
     <svg class="ring ring-back" viewBox="0 0 1440 928" aria-hidden="true"><path d="M 340 620 A 380 120 0 0 1 1100 620"/></svg>
