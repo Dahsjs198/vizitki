@@ -1,0 +1,131 @@
+{
+  "slug": "skystom",
+  "demo": true,
+  "name": "Sky Stom",
+  "kind": "стоматология",
+  "city": "Талдыкорган",
+  "city_in": "Талдыкоргане",
+  "logo_icon": "tooth",
+  "logo_svg": "logo.svg",
+  "fonts_extra": "family=Montserrat:wght@400;700",
+  "seo_title": "Sky Stom · стоматология в Талдыкоргане",
+  "seo_description": "Стоматология Sky Stom в Талдыкоргане: лечение кариеса, чистка, имплантация, брекеты, отбеливание. Гагарина, 218а. Каждый день 10:00–20:00. Запись в WhatsApp.",
+  "colors": {
+    "accent": "#2A78B5",
+    "accent_soft": "#E4F0F9",
+    "canvas": "#151618"
+  },
+  "background": "circles",
+  "circles": {
+    "base": "#151618",
+    "line": "#45484D",
+    "count": 7
+  },
+  "hero": {
+    "line1": "Лечим зубы",
+    "line2": "каждый день до 20:00.",
+    "image": "hero.png",
+    "image_alt": "3D-модель зубов",
+    "mobile_image": false,
+    "big_card": {
+      "icon": "heart",
+      "title": "Лечим без боли"
+    },
+    "cards": [
+      {
+        "icon": "tooth",
+        "title": "Удалим кариес",
+        "ask": "лечение кариеса"
+      },
+      {
+        "icon": "shield",
+        "title": "Поставим пломбу",
+        "ask": "пломба"
+      },
+      {
+        "icon": "sun",
+        "title": "Отбелим зубы",
+        "ask": "отбеливание"
+      },
+      {
+        "icon": "sparkle",
+        "title": "Почистим налёт",
+        "ask": "профессиональная чистка"
+      }
+    ]
+  },
+  "phone": "+7 707 961 07 00",
+  "whatsapp": "77079610700",
+  "whatsapp_text": "Здравствуйте! Хочу записаться на приём.",
+  "whatsapp_service_text": "Здравствуйте! Хочу записаться: {}.",
+  "instagram": "sky.stom",
+  "hours": "Ежедневно 10:00–20:00",
+  "rating": 4.9,
+  "reviews": 61,
+  "branches": [
+    {
+      "address": "ул. Гагарина, 218а",
+      "lat": 45.00554,
+      "lon": 78.360903,
+      "gis": "https://2gis.kz/almaty/firm/70000001114904118"
+    }
+  ],
+  "services_title": "Чем мы поможем",
+  "services": [
+    {
+      "icon": "tooth",
+      "title": "Лечение кариеса"
+    },
+    {
+      "icon": "sparkle",
+      "title": "Профессиональная чистка"
+    },
+    {
+      "icon": "shield",
+      "title": "Имплантация"
+    },
+    {
+      "icon": "smile",
+      "title": "Брекеты и элайнеры"
+    },
+    {
+      "icon": "sun",
+      "title": "Отбеливание"
+    },
+    {
+      "icon": "heart",
+      "title": "Детская стоматология"
+    }
+  ],
+  "why_title": "Почему пациенты выбирают Sky Stom",
+  "features": [
+    {
+      "icon": "calendar",
+      "title": "Без выходных"
+    },
+    {
+      "icon": "clock",
+      "title": "Каждый день до 20:00"
+    },
+    {
+      "icon": "message",
+      "title": "Отвечаем в WhatsApp"
+    },
+    {
+      "icon": "heart",
+      "title": "Лечим бережно"
+    }
+  ],
+  "steps_title": "Как записаться",
+  "steps": [
+    {
+      "title": "Напишите в WhatsApp"
+    },
+    {
+      "title": "Приходите на осмотр"
+    },
+    {
+      "title": "Получите план лечения"
+    }
+  ]
+}

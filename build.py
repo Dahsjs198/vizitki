@@ -166,6 +166,24 @@ def make_ribs(n: int = 960, period: int = 24, seed: int = 3, base=(43, 48, 57)) 
     return Image.fromarray(col.clip(0, 255).astype(np.uint8), "RGB")
 
 
+def make_circles(n: int = 960, seed: int = 5, count: int = 11, base=(21, 22, 24), line=(69, 72, 77)) -> Image.Image:
+    """Бесшовный фон с тонкими большими кругами на тёмном (как фон карточки в 2ГИС)."""
+    import random
+
+    rnd = random.Random(seed)
+    k = 2                                                 # рисуем в 2× и уменьшаем: ровные линии
+    big = Image.new("RGB", (n * k, n * k), base)
+    d = ImageDraw.Draw(big)
+    for _ in range(count):
+        cx, cy = rnd.uniform(0, n), rnd.uniform(0, n)
+        r = rnd.uniform(0.22, 0.5) * n
+        for ox in (-n, 0, n):                             # копии по краям: плитка без стыков
+            for oy in (-n, 0, n):
+                x, y = (cx + ox) * k, (cy + oy) * k
+                d.ellipse([x - r * k, y - r * k, x + r * k, y + r * k], outline=line, width=3)
+    return big.resize((n, n), Image.LANCZOS)
+
+
 def build_images(src: Path, dst: Path, bg: Image.Image | None = None) -> None:
     src_img = Image.open(src)
     if src_img.mode in ("RGBA", "LA") or "transparency" in src_img.info:
@@ -232,7 +250,9 @@ def main(only=None):
         if c.get("background") == "marble":          # фон-мрамор, как на вывеске клиента
             bg = make_marble(**{k: hexrgb(v) for k, v in c.get("marble", {}).items()})  # base / vein / light
         elif c.get("background") == "ribs":          # рифлёная панель, как полоса вывески
-            bg = make_ribs(**{k: hexrgb(v) for k, v in c.get("ribs", {}).items()})      # base
+            bg = make_ribs(**{k: hexrgb(v) if isinstance(v, str) else v for k, v in c.get("ribs", {}).items()})  # base, period
+        elif c.get("background") == "circles":       # тонкие круги на тёмном, как фон в 2ГИС
+            bg = make_circles(**{k: hexrgb(v) if isinstance(v, str) else v for k, v in c.get("circles", {}).items()})
         if bg:
             bg.save(dst / "bg.webp", "WEBP", quality=82, method=6)
         build_images(cfg.parent / c["hero"]["image"], dst, bg)
