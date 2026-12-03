@@ -6,15 +6,16 @@
   "city": "Талдыкорган",
   "city_in": "Талдыкоргане",
   "logo_icon": "tooth",
+  "logo_svg": "logo.svg",
   "seo_title": "Dentalika · стоматология в Талдыкоргане",
   "seo_description": "Стоматология Dentalika в Талдыкоргане: лечение кариеса, чистка, имплантация, брекеты, отбеливание. Два филиала: Жансугурова, 114 и Назарбаева, 54. Запись в WhatsApp.",
   "colors": {
-    "accent": "#1E6E8C",
-    "accent_soft": "#E2F0F5"
+    "accent": "#17633F",
+    "accent_soft": "#E1F0E7"
   },
   "hero": {
-    "line1": "Лечим зубы",
-    "line2": "бережно и без боли.",
+    "line1": "Улыбайся смелее",
+    "line2": "вместе с нами!",
     "image": "hero.png",
     "image_alt": "3D-модель зубов",
     "mobile_image": false,

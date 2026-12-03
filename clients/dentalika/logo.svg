@@ -1,0 +1,31 @@
+<svg class="logo-svg" viewBox="0 0 236 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- значок с логотипа Dentalika: врач с зеркальцем у большого зуба (рисунок по их логотипу, одним цветом) -->
+    <mask id="dk-pic" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640">
+      <g fill="#fff">
+        <circle cx="110" cy="152" r="19"/>
+        <path d="M80 200C80 184 92 176 108 176h8c16 0 26 10 26 24v102H80Z"/>
+        <rect x="84" y="296" width="22" height="70" rx="3"/>
+        <rect x="112" y="296" width="22" height="70" rx="3"/>
+        <path d="M160 238c0-15 11-19 21-16 5 2 9 4 13 4s8-2 13-4c10-3 21 1 21 16 0 18-6 30-8 50l-4 54c-1 18-12 20-14 2l-4-38c-1-8-8-8-9 0l-4 38c-2 18-13 16-14-2l-4-54c-2-20-7-32-7-50Z"/>
+      </g>
+      <g fill="none" stroke="#000">
+        <circle cx="101" cy="138" r="7" stroke-width="3"/>                      <!-- налобное зеркало -->
+        <path d="M181 238q13 10 26 0" stroke-width="3" stroke-linecap="round"/>  <!-- бороздка на зубе -->
+        <path d="M92 200l-3 64" stroke-width="3.5"/>                             <!-- щель между рукой и халатом -->
+        <path d="M90 268l14-56" stroke-width="2.5"/>                             <!-- ручка зеркальца -->
+        <circle cx="106" cy="206" r="5" stroke-width="2.5"/>                     <!-- зеркальце -->
+        <path d="M146 204l22 22" stroke-width="20" stroke-linecap="round"/>      <!-- контур руки на зубе -->
+      </g>
+      <g fill="none" stroke="#fff" stroke-linecap="round">
+        <path d="M83 194l-4 64" stroke-width="12"/>                               <!-- левая рука -->
+        <path d="M134 192l34 34" stroke-width="13"/>                              <!-- правая рука на зубе -->
+      </g>
+    </mask>
+  </defs>
+  <g fill="#111">
+    <g transform="translate(-13 -22) scale(.2177)"><rect width="640" height="640" mask="url(#dk-pic)"/></g>
+    <rect x="45" y="7" width="2" height="46" rx="1"/>
+    <text x="57" y="40" textLength="174" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="27">DENTALIKA</text>
+  </g>
+</svg>
