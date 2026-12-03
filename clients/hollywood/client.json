@@ -1,62 +1,136 @@
 {
   "slug": "hollywood",
   "demo": true,
-
   "name": "Hollywood",
   "kind": "стоматологическая клиника",
   "city": "Талдыкорган",
   "city_in": "Талдыкоргане",
   "logo_icon": "tooth",
-
-  "seo_title": "Hollywood — стоматология в Талдыкоргане",
+  "logo_svg": "logo.svg",
+  "fonts_extra": "family=Nunito:wght@700;900",
+  "seo_title": "Hollywood · стоматология в Талдыкоргане",
   "seo_description": "Стоматология Hollywood в Талдыкоргане: лечение кариеса, пломбы, импланты, брекеты, отбеливание. Два филиала на Шевченко, каждый день 9:00–19:00. Запись в WhatsApp.",
-
-  "colors": { "accent": "#0E7C7B", "accent_soft": "#E2F3F1" },
-
+  "colors": {
+    "accent": "#367A1C",
+    "accent_soft": "#E7F3DD",
+    "canvas": "#222729"
+  },
+  "background": "marble",
+  "marble": {
+    "base": "#24292B",
+    "vein": "#141719",
+    "light": "#4E565A"
+  },
   "hero": {
     "line1": "Здоровая улыбка",
     "line2": "без боли и страха.",
     "image": "hero.png",
     "image_alt": "3D-модель зубов",
-    "big_card": { "icon": "heart", "title": "Лечим без боли", "text": "Современная анестезия — спокойно даже для детей." },
+    "big_card": {
+      "icon": "heart",
+      "title": "Лечим без боли"
+    },
     "cards": [
-      { "icon": "tooth",   "title": "Удалим кариес",   "text": "Без боли, под анестезией" },
-      { "icon": "shield",  "title": "Поставим пломбу", "text": "Прочную, в цвет зуба" },
-      { "icon": "sun",     "title": "Отбелим зубы",    "text": "На несколько тонов" },
-      { "icon": "sparkle", "title": "Почистим налёт",  "text": "Ультразвук и Air Flow" }
+      {
+        "icon": "tooth",
+        "title": "Удалим кариес",
+        "ask": "лечение кариеса"
+      },
+      {
+        "icon": "shield",
+        "title": "Поставим пломбу",
+        "ask": "пломба"
+      },
+      {
+        "icon": "sun",
+        "title": "Отбелим зубы",
+        "ask": "отбеливание"
+      },
+      {
+        "icon": "sparkle",
+        "title": "Почистим налёт",
+        "ask": "профессиональная чистка"
+      }
     ]
   },
-
   "phone": "+7 707 701 69 89",
   "whatsapp": "77077016989",
   "whatsapp_text": "Здравствуйте! Хочу записаться на приём.",
+  "whatsapp_service_text": "Здравствуйте! Хочу записаться: {}.",
   "instagram": "hollywood_tdk",
   "hours": "Ежедневно 9:00–19:00",
-
   "rating": 5.0,
   "reviews": 125,
-  "reviews_note": "125 отзывов от пациентов на двух филиалах.",
-
   "branches": [
-    { "address": "ул. Шевченко, 129", "lat": 45.015603, "lon": 78.375982, "gis": "https://2gis.kz/almaty/firm/70000001080354724" },
-    { "address": "ул. Шевченко, 121", "lat": 45.018064, "lon": 78.375665, "gis": "https://2gis.kz/almaty/firm/70000001080366387" }
+    {
+      "address": "ул. Шевченко, 129",
+      "lat": 45.015603,
+      "lon": 78.375982,
+      "gis": "https://2gis.kz/almaty/firm/70000001080354724"
+    },
+    {
+      "address": "ул. Шевченко, 121",
+      "lat": 45.018064,
+      "lon": 78.375665,
+      "gis": "https://2gis.kz/almaty/firm/70000001080366387"
+    }
   ],
-
   "services_title": "Чем мы поможем",
   "services": [
-    { "icon": "tooth",   "title": "Лечение кариеса" },
-    { "icon": "sparkle", "title": "Профессиональная чистка" },
-    { "icon": "shield",  "title": "Имплантация" },
-    { "icon": "smile",   "title": "Брекеты и элайнеры" },
-    { "icon": "sun",     "title": "Отбеливание" },
-    { "icon": "heart",   "title": "Детская стоматология" }
+    {
+      "icon": "tooth",
+      "title": "Лечение кариеса"
+    },
+    {
+      "icon": "sparkle",
+      "title": "Профессиональная чистка"
+    },
+    {
+      "icon": "shield",
+      "title": "Имплантация"
+    },
+    {
+      "icon": "smile",
+      "title": "Брекеты и элайнеры"
+    },
+    {
+      "icon": "sun",
+      "title": "Отбеливание"
+    },
+    {
+      "icon": "heart",
+      "title": "Детская стоматология"
+    }
   ],
-
   "why_title": "Почему пациенты выбирают Hollywood",
   "features": [
-    { "icon": "heart",    "title": "Без боли" },
-    { "icon": "calendar", "title": "Без выходных" },
-    { "icon": "pin",      "title": "Два филиала" },
-    { "icon": "award",    "title": "Рейтинг 5.0" }
+    {
+      "icon": "calendar",
+      "title": "Без выходных"
+    },
+    {
+      "icon": "pin",
+      "title": "Два филиала"
+    },
+    {
+      "icon": "tooth",
+      "title": "Всё в одной клинике"
+    },
+    {
+      "icon": "heart",
+      "title": "Принимаем детей"
+    }
+  ],
+  "steps_title": "Как записаться",
+  "steps": [
+    {
+      "title": "Напишите в WhatsApp"
+    },
+    {
+      "title": "Приходите на осмотр"
+    },
+    {
+      "title": "Получите план лечения"
+    }
   ]
 }

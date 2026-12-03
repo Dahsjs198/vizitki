@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent
@@ -40,6 +41,18 @@ ICONS = {k: _SVG.format(v) for k, v in {
     "check": '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
 }.items()}
 ICONS["star"] = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+# логотип WhatsApp (Simple Icons, CC0) — узнаётся с первого взгляда, поэтому на всех кнопках записи
+ICONS["whatsapp"] = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>')
+
+
+def ru_plural(n, one: str, few: str, many: str) -> str:
+    """21 отзыв, 23 отзыва, 125 отзывов."""
+    n = abs(int(n))
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return few
+    return many
 
 
 def favicon(accent: str, icon: str) -> str:
@@ -68,7 +81,7 @@ def cutout(img: Image.Image) -> Image.Image | None:
     a = np.asarray(img).astype(np.int16)
     canvas = np.array(CANVAS, dtype=np.int16)
     diff = np.abs(a - canvas).max(axis=2)
-    lab, _ = ndimage.label(diff < 12)
+    lab, _ = ndimage.label(diff < 4)          # фон генерируется ровным: 99% пикселей отличаются на 0–1
     edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
     bg = np.isin(lab, edge[edge > 0])
     if bg.mean() < 0.15:
@@ -82,16 +95,14 @@ def cutout(img: Image.Image) -> Image.Image | None:
     if n > 1:
         sizes = ndimage.sum(body, parts, range(1, n + 1))
         body = np.isin(parts, 1 + np.flatnonzero(sizes >= sizes.max() * 0.02))
-    # светлые края объекта (белые зубы у края) похожи на фон и «протекают» внутрь —
-    # закрываем такие заливы крупной морфологической операцией и заполняем дыры
-    r = max(3, int(min(body.shape) * 0.08))
-    padded = np.pad(body, r + 1)
-    grown = ndimage.distance_transform_edt(~padded) <= r            # расширили на r
-    closed = ndimage.distance_transform_edt(grown) > r              # и сузили обратно
-    body = ndimage.binary_fill_holes(closed[r + 1:-r - 1, r + 1:-r - 1] | body)
+    # Крупно заливы не закрываем: на небежевом фоне (мрамор) залитые места видны пятнами.
+    # Если белый объект «протёк» бликами в фон, правим маску этой картинки вручную один раз
+    # и кладём в папку клиента уже прозрачный PNG (так сделано у hollywood: hero_src.png → hero.png).
+    body = ndimage.binary_fill_holes(ndimage.binary_closing(body, iterations=2))
     shadow = ~bg & ~body
 
-    alpha = ndimage.gaussian_filter(body.astype(np.float32), 0.6)
+    core = ndimage.binary_erosion(body, iterations=1)               # срезаем 1px смешанного с фоном края
+    alpha = ndimage.gaussian_filter(core.astype(np.float32), 0.7)
     rgb = a.astype(np.float32)
     # тень = чёрный с прозрачностью; на фоне сайта выглядит как в оригинале
     alpha[shadow] = np.clip((canvas.mean() - lum[shadow]) / canvas.mean(), 0, 1)
@@ -100,7 +111,39 @@ def cutout(img: Image.Image) -> Image.Image | None:
     return Image.fromarray(out, "RGBA")
 
 
-def build_images(src: Path, dst: Path) -> None:
+def make_marble(n: int = 1024, seed: int = 7, base=(201, 206, 209), vein=(165, 172, 175), light=(232, 236, 238)) -> Image.Image:
+    """Бесшовная текстура серого мрамора (повторяется плиткой без стыков).
+    Шум строится через FFT, поэтому он периодичен; у прожилок целое число периодов на плитку."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+
+    def noise(beta):
+        k = np.hypot(np.fft.fftfreq(n)[:, None], np.fft.fftfreq(n)[None, :])
+        k[0, 0] = 1
+        amp = k ** -beta
+        amp[0, 0] = 0
+        f = np.fft.ifft2(amp * np.exp(2j * np.pi * rng.random((n, n)))).real
+        return (f - f.mean()) / f.std()
+
+    y, x = np.mgrid[0:n, 0:n] / n
+    t1, t2, t3, clouds, grain = noise(2.3), noise(1.9), noise(2.1), noise(2.8), noise(0.6)
+    fade1, fade2 = (np.clip(0.5 + 0.45 * noise(2.6), 0, 1) for _ in range(2))     # жилы то видны, то тают
+    # светлые прожилки (как белые жилы на сером камне вывески): тонкая линия + мягкий ореол
+    v1 = np.abs(np.sin(2 * np.pi * (2 * x + 1 * y) + 2.2 * t1 + 0.4 * t2))
+    bright = 0.75 * np.exp(-v1 / 0.014) * fade1                 # только тонкая жила, без молочного ореола
+    # редкие тёмные прожилки поперёк
+    v2 = np.abs(np.sin(2 * np.pi * (1 * x - 2 * y) + 2.6 * t3 + 0.5 * t2))
+    dark = (0.4 * np.exp(-v2 / 0.014) + 0.2 * np.exp(-v2 / 0.1)) * fade2
+    base, vein, light = (np.array(v, float) for v in (base, vein, light))
+    col = base - 8.0 * np.clip(clouds, 0, None)[..., None]                          # облака только темнее, без белёсых пятен
+    col = col + (light - col) * np.clip(bright, 0, 1)[..., None]
+    col = col + (vein - col) * np.clip(dark, 0, 1)[..., None]
+    col += 1.6 * grain[..., None]                                                   # зерно камня
+    return Image.fromarray(col.clip(0, 255).astype(np.uint8), "RGB")
+
+
+def build_images(src: Path, dst: Path, bg: Image.Image | None = None) -> None:
     src_img = Image.open(src)
     if src_img.mode in ("RGBA", "LA") or "transparency" in src_img.info:
         img = src_img.convert("RGBA")                 # уже вырезана
@@ -110,11 +153,17 @@ def build_images(src: Path, dst: Path) -> None:
     hero.thumbnail((1200, 1200), Image.LANCZOS)
     hero.save(dst / "hero.webp", "WEBP", quality=86, method=6)
     # превью для WhatsApp/Telegram: 1200×630, картинка по центру на фоне сайта
-    og = Image.new("RGB", (1200, 630), CANVAS)
+    og = bg.resize((1200, 1200)).crop((0, 285, 1200, 915)) if bg else Image.new("RGB", (1200, 630), CANVAS)
     pic = img.copy()
     pic.thumbnail((630, 630), Image.LANCZOS)
     og.paste(pic, ((1200 - pic.width) // 2, 0), pic)
     og.save(dst / "og.jpg", "JPEG", quality=85, optimize=True)
+
+
+def is_dark(hex_color: str) -> bool:
+    """Тёмный фон страницы (например, чёрный мрамор): шаблон переключает текст на фоне в светлый."""
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 110
 
 
 def map_url(c: dict) -> str:
@@ -130,6 +179,7 @@ def main(only=None):
     site = json.loads((ROOT / "site.json").read_text(encoding="utf-8")) if (ROOT / "site.json").exists() else {}
     base = (site.get("base_url") or "").rstrip("/")
     env = Environment(loader=FileSystemLoader(ROOT / "template"), autoescape=True, undefined=StrictUndefined)
+    env.filters["plural"] = ru_plural
     tpl = env.get_template("index.html")
     OUT.mkdir(exist_ok=True)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
@@ -148,13 +198,21 @@ def main(only=None):
             continue
         dst = OUT / c["slug"]
         dst.mkdir(parents=True, exist_ok=True)
-        build_images(cfg.parent / c["hero"]["image"], dst)
+        bg = None
+        if c.get("background") == "marble":          # фон-мрамор, как на вывеске клиента
+            hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+            bg = make_marble(**{k: hexrgb(v) for k, v in c.get("marble", {}).items()})  # base / vein / light
+            bg.save(dst / "bg.webp", "WEBP", quality=82, method=6)
+        build_images(cfg.parent / c["hero"]["image"], dst, bg)
+        # логотип клиента: SVG вставляется прямо в страницу (так в нём работают шрифты страницы)
+        logo_svg = Markup((cfg.parent / c["logo_svg"]).read_text(encoding="utf-8")) if c.get("logo_svg") else ""
         page_url = f"{base}/{c['slug']}/" if base else ""
         html = tpl.render(
             c=c, icons=ICONS, year=date.today().year,
             favicon=favicon(c["colors"]["accent"], c["logo_icon"]),
             page_url=page_url, og_image=(page_url + "og.jpg") if base else "",
-            map_url=map_url(c),
+            map_url=map_url(c), bg_image="bg.webp" if bg else "", logo_svg=logo_svg,
+            dark=is_dark(c["colors"].get("canvas", "#F3F2ED")),
         )
         (dst / "index.html").write_text(html, encoding="utf-8")
         built.append((c["slug"], page_url or str(dst / "index.html")))

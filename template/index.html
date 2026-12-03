@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru"{% if dark %} class="dark"{% endif %}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ c.seo_title }}</title>
 <meta name="description" content="{{ c.seo_description }}">
 {% if c.demo %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="{{ c.colors.canvas|default('#F3F2ED') }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ c.seo_title }}">
 <meta property="og:description" content="{{ c.seo_description }}">
@@ -16,40 +17,55 @@
 <link rel="icon" href="{{ favicon }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:ital@0;1{% if c.fonts_extra is defined %}&{{ c.fonts_extra }}{% endif %}&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --accent:{{ c.colors.accent }};
   --accent-soft:{{ c.colors.accent_soft }};
+  --accent-light:color-mix(in srgb, var(--accent) 45%, #fff);   /* тот же цвет, светлее: для тёмного блока */
   --ink:#132120; --muted:#5D6D6B; --line:#DFE7E5;
-  --canvas:#F3F2ED; --whatsapp:#138A43; --star:#F4A51C;
+  --canvas:{{ c.colors.canvas|default('#F3F2ED') }}; --whatsapp:#138A43; --star:#F4A51C;
+  --ease:cubic-bezier(.23,1,.32,1);
   --serif:"Playfair Display", Georgia, "Times New Roman", serif;
   --sans:"Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;accent-color:var(--accent);scrollbar-color:#C5D0CD var(--canvas)}
 body{font-family:var(--sans);color:var(--ink);background:var(--canvas);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
+{% if bg_image %}body{background:var(--canvas) url({{ bg_image }}) repeat;background-size:960px}{% endif %}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
 svg{display:block;flex:none}
 img{display:block;max-width:100%}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+[id]{scroll-margin-top:24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1248px;margin:0 auto;padding:0 24px}
 
 /* ---------- atoms ---------- */
 .tile{display:inline-flex;align-items:center;justify-content:center;flex:none;background:var(--accent-soft);color:var(--accent)}
 .tile svg{width:24px;height:24px}
-.tile-56{width:56px;height:56px;border-radius:16px}
 .tile-48{width:48px;height:48px;border-radius:14px}
 .tile-42{width:42px;height:42px;border-radius:12px}
 .tile-42 svg{width:22px;height:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
 .btn svg{width:20px;height:20px}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,.pill-nav a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn:active{transform:scale(.97)}
 .btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{box-shadow:0 10px 24px rgba(19,33,32,.25)}
 .btn-outline{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn-wa{background:var(--whatsapp);color:#fff}
-.btn-white{background:#fff;color:var(--accent)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-lg{height:60px;padding:0 32px;font-size:17px}
+.btn-lg svg{width:22px;height:22px}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn-dark:hover{box-shadow:0 10px 24px rgba(19,33,32,.25)}
+  .btn-wa:hover{box-shadow:0 10px 24px rgba(19,138,67,.3)}
+}
 .stars{display:flex;gap:3px;color:var(--star)}
 .stars svg{width:18px;height:18px}
 .glass{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 16px 40px rgba(26,26,20,.10)}
@@ -59,8 +75,10 @@ img{display:block;max-width:100%}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;line-height:26px}
 .logo-mark{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
 .logo-mark svg{width:20px;height:20px}
+.logo-img{display:block;line-height:0}
+.logo-svg{display:block;width:205px;height:52px;overflow:visible}
 .pill-nav{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
-.pill-nav a{padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;line-height:20px;transition:background-color .2s}
+.pill-nav a{padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;line-height:20px;transition:background-color .18s var(--ease)}
 .pill-nav a:hover,.pill-nav a.active{background:var(--canvas)}
 
 /* ---------- hero (1440 × 928 stage, scaled on smaller screens) ---------- */
@@ -80,9 +98,10 @@ h1 em{font-style:italic}
 .big{position:absolute;z-index:4;width:264px;padding:24px 24px 26px;border-radius:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .big h3{font:600 20px/28px var(--sans);letter-spacing:-.005em}
 .big p{font-size:14px;line-height:20px;color:var(--muted)}
-.fcard{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:20px}
+.fcard{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 22px 14px 14px;border-radius:20px;transition:box-shadow .18s var(--ease)}
 .fcard b{display:block;font:600 18px/26px var(--sans)}
 .fcard small{display:block;font-size:14px;line-height:20px;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.fcard:hover{box-shadow:0 22px 48px rgba(26,26,20,.18)}}
 .big,.fcard{transform:rotate(var(--r));animation:float 6s ease-in-out infinite}
 .big-left{left:120px;top:258px;--r:-6deg}
 .big-right{left:1046px;top:303px;width:254px;--r:6deg;animation-delay:-3s}
@@ -92,49 +111,104 @@ h1 em{font-style:italic}
 .f4{left:882px;top:683px;--r:-5deg;animation-delay:-5s}
 @keyframes float{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(calc(-1 * var(--lift,12px)))}}
 /* карусель: скрипт ставит карточки на орбиту и двигает их сам */
-.stage.orbit .fcard{left:0;top:0;animation:none;will-change:transform,opacity;cursor:default}
-@media (prefers-reduced-motion:reduce){.big,.fcard{animation:none}html{scroll-behavior:auto}}
+.stage.orbit .fcard{left:0;top:0;animation:none;will-change:transform,opacity}
 
 /* ---------- sections ---------- */
-.sec{padding:112px 0 96px}
+.sec{padding:120px 0 40px}
 .h2{font-family:var(--serif);font-weight:400;font-size:52px;line-height:58px;letter-spacing:-.02em}
-.services .h2{margin-bottom:48px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px}
-.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.svc h3,.feat h3{font:600 20px/28px var(--sans);letter-spacing:-.005em}
-.why{display:grid;grid-template-columns:420px 1fr;gap:80px;align-items:start}
-.why .h2{max-width:300px}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.feat{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.band-sec{padding:0 0 96px}
-.band{display:inline-flex;align-items:center;gap:48px;padding:56px 64px;border-radius:28px;background:var(--ink);color:#fff}
-.score{display:flex;align-items:center;gap:24px}
-.score .num{font:700 72px/72px var(--sans);letter-spacing:-.03em}
-.score .stars svg{width:24px;height:24px}
-.score p{font:600 18px/26px var(--sans);margin-top:8px}
+.sec-head{margin-bottom:40px}
+.lead{margin-top:14px;font-size:18px;line-height:28px;color:var(--muted);max-width:52ch}
+
+/* услуги: список записи на светлой подложке, каждая строка открывает WhatsApp с этой услугой */
+.svc-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;padding:10px 36px;border-radius:28px;background:rgba(255,255,255,.92);box-shadow:0 1px 0 #fff inset,0 18px 40px rgba(26,34,36,.08)}
+.svc{display:flex;align-items:center;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line);transition:transform .18s var(--ease)}
+.svc-list li:nth-last-child(-n+2) .svc{border-bottom:0}
+.svc h3{flex:1;min-width:0;font:600 20px/28px var(--sans);letter-spacing:-.005em;transition:color .18s var(--ease)}
+.go{display:inline-flex;align-items:center;gap:8px;color:var(--whatsapp);font:600 15px/20px var(--sans);white-space:nowrap}
+.go svg{width:20px;height:20px}
+.svc:active{transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){.svc:hover{transform:translateX(6px)}.svc:hover h3{color:var(--accent)}}
+
+/* доверие: рейтинг и факты на тёмном блоке */
+.proof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;padding:72px;border-radius:28px;background:var(--ink);color:#fff}
+.proof .h2{font-size:48px;line-height:54px;max-width:11ch}
+.score{display:flex;align-items:center;gap:20px;margin:40px 0 28px}
+.score .num{font:700 72px/72px var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.score .stars svg{width:22px;height:22px}
+.score p{margin-top:8px;font:600 17px/24px var(--sans);color:rgba(255,255,255,.86)}
+.facts{list-style:none}
+.fact{display:flex;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.fact:first-child{padding-top:4px}
+.fact:last-child{border-bottom:0;padding-bottom:0}
+.fact .tile{background:rgba(255,255,255,.08);color:var(--accent-light)}
+.fact h3{font:600 20px/28px var(--sans)}
+.fact p{margin-top:4px;font-size:16px;line-height:25px;color:rgba(255,255,255,.72)}
+
+/* как записаться: три шага, первый и есть WhatsApp */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:44px 0 48px}
+.step{position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;left:60px;right:-28px;top:24px;height:1px;background:var(--line)}
+.num-dot{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font:600 18px/1 var(--sans);font-variant-numeric:tabular-nums}
+.step:first-child .num-dot{background:var(--whatsapp);box-shadow:none;color:#fff}
+.num-dot svg{width:24px;height:24px}
+.step h3{font:600 20px/28px var(--sans)}
+.step p{margin-top:6px;font-size:16px;line-height:25px;color:var(--muted);max-width:32ch}
+
+/* контакты */
+#contacts{padding-bottom:112px}
 .contacts{display:grid;grid-template-columns:500px 1fr;gap:64px;align-items:center}
 .clist{display:flex;flex-direction:column;gap:24px;margin:32px 0}
 .crow{display:flex;align-items:center;gap:16px;font:600 18px/26px var(--sans)}
-a.crow:hover span{text-decoration:underline;text-underline-offset:3px}
+a.crow:hover span{text-decoration:underline}
 .cbtns{display:flex;gap:12px;flex-wrap:wrap}
-#map{height:520px;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);z-index:0}
+#map{height:520px;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 #map iframe{display:block;width:100%;height:100%;border:0}
 footer{background:var(--ink);color:#fff;padding:32px 0}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;line-height:20px}
 .foot nav{display:flex;gap:6px;font-weight:600}
 .foot nav a:hover{text-decoration:underline}
 .demo-note{font-size:12px;line-height:18px;opacity:.55;margin-top:14px}
-.fab{display:none}
+
+/* кнопка WhatsApp, которая всегда под рукой (появляется, когда первый экран пролистан) */
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px 0 20px;border-radius:999px;background:var(--whatsapp);color:#fff;font:600 16px/1 var(--sans);box-shadow:0 12px 28px rgba(10,60,30,.28);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s linear .22s}
+.wa-float.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.wa-float svg{width:22px;height:22px}
+.wa-float:active{transform:scale(.97)}
+
+/* появление при прокрутке: мягко, без рывков; при «меньше движения» только прозрачность */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease) var(--d,0ms),transform .6s var(--ease) var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .big,.fcard{animation:none}
+  html{scroll-behavior:auto}
+  .js .rv{transform:none;transition:opacity .4s linear}
+}
+
+/* ---------- тёмный фон (чёрный мрамор): текст на фоне светлый, белые карточки и подложка остаются белыми ---------- */
+.dark{scrollbar-color:#596165 var(--canvas)}
+.dark body{color:#F2F5F4}
+.dark .glass,.dark .svc-list{color:var(--ink)}
+.dark .spark{color:var(--accent-light)}
+.dark .ring path{stroke:var(--accent-light)}
+.dark .pill-nav{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.dark .pill-nav a:hover,.dark .pill-nav a.active{background:rgba(255,255,255,.14)}
+.dark .btn-dark{background:var(--whatsapp);color:#fff}
+.dark .btn-outline{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32)}
+.dark .proof{background:rgba(8,11,12,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.dark .step:not(:last-child)::after{background:rgba(255,255,255,.2)}
+.dark #map{border-color:rgba(255,255,255,.12)}
+.dark footer{background:#0D1011}
+@media (hover:hover) and (pointer:fine){.dark .btn-dark:hover{box-shadow:0 10px 24px rgba(19,138,67,.35)}}
 
 /* ---------- scale hero on mid screens ---------- */
 @media (max-width:1400px){.hero{height:836px}.stage{--s:.9}}
-@media (max-width:1240px){.hero{height:743px}.stage{--s:.8}}
+@media (max-width:1240px){.hero{height:743px}.stage{--s:.8}.proof{padding:56px;gap:48px}}
 @media (max-width:1080px){.hero{height:650px}.stage{--s:.7}.pill-nav{display:none}}
 
 /* ---------- mobile ---------- */
 @media (max-width:900px){
   .top{height:72px;padding:0 20px}
-  .top .btn{height:44px;padding:0 18px;font-size:15px}
+  .top .btn{display:none}
   .wrap{padding:0 20px}
   .hero{height:auto;overflow:visible}
   .stage{position:static;transform:none;width:auto;height:auto;padding:8px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -154,43 +228,56 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
   .big,.fcard{--r:var(--rm,0deg);--lift:6px} /* на телефоне карточки в сетке, но тоже парят */
   .f1{--rm:-2deg}.f2{--rm:2deg}.f3{--rm:1.5deg}.f4{--rm:-1.5deg}
   .big-right{width:auto;margin-top:4px;--rm:0deg}
-  .sec{padding:72px 0 56px}
-  .h2{font-size:36px;line-height:40px}
-  .services .h2{margin-bottom:24px}
-  .grid3{grid-template-columns:1fr;gap:10px}
-  .svc{flex-direction:row;align-items:center;padding:14px 16px;gap:14px;border-radius:16px}
-  .svc h3,.feat h3{font-size:16px;line-height:22px}
-  .svc .tile-56{width:44px;height:44px;border-radius:12px}
+  .sec{padding:80px 0 16px}
+  .h2,.proof .h2{font-size:36px;line-height:40px;max-width:none}
+  .sec-head{margin-bottom:24px}
+  .lead{font-size:16px;line-height:24px;margin-top:10px}
+  .logo-svg{width:158px;height:40px}
+  .svc-list{grid-template-columns:1fr;padding:4px 18px;border-radius:22px}
+  .svc-list li:nth-last-child(2) .svc{border-bottom:1px solid var(--line)}
+  .svc{padding:14px 2px;gap:14px}
+  .svc h3{font-size:16px;line-height:22px}
+  .svc .tile-48{width:42px;height:42px;border-radius:12px}
+  .proof{grid-template-columns:1fr;gap:32px;padding:36px 24px;border-radius:24px}
+  .score{margin:24px 0 20px}
   .score .num{font-size:56px;line-height:56px}
-  .why{grid-template-columns:1fr;gap:28px}
-  .why .h2{max-width:none}
-  .feats{gap:24px 16px}
-  .band-sec{padding:0 0 64px}
-  .band{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:32px 28px;border-radius:24px}
+  .fact{padding:18px 0;gap:14px}
+  .fact h3{font-size:17px;line-height:24px}
+  .fact p{font-size:15px;line-height:22px}
+  .fact .tile-48{width:42px;height:42px;border-radius:12px}
+  .steps{grid-template-columns:1fr;gap:28px;margin:28px 0 32px}
+  .step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px}
+  .step .num-dot{grid-row:span 2;margin:0}
+  .step:not(:last-child)::after{left:23.5px;right:auto;top:60px;bottom:-16px;width:1px;height:auto}
+  .step p{max-width:none}
+  .btn-lg{width:100%}
+  #contacts{padding-bottom:64px}
   .contacts{grid-template-columns:1fr;gap:32px}
   .crow{font-size:16px;line-height:22px}
   .cbtns .btn{width:100%}
   #map{height:300px;border-radius:24px}
   .foot{flex-direction:column;align-items:flex-start;gap:6px}
   footer{padding:28px 0 100px}
-  .fab{display:flex;position:fixed;right:20px;bottom:24px;width:60px;height:60px;border-radius:50%;background:var(--whatsapp);color:#fff;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,50,25,.3);z-index:50}
-  .fab svg{width:28px;height:28px}
+  .wa-float{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:center}
 }
-@media (max-width:600px){.top .btn svg{display:none}}
+@media (max-width:600px){.go span{display:none}}
 </style>
 </head>
 <body>
 {% macro ico(n) %}{{ icons[n]|safe }}{% endmacro %}
+{% macro wa_for(x) %}https://wa.me/{{ c.whatsapp }}?text={{ (c.whatsapp_service_text|default("Здравствуйте! Хочу записаться: {}."))|replace("{}", x)|urlencode }}{% endmacro %}
 {% set wa = "https://wa.me/" ~ c.whatsapp ~ "?text=" ~ (c.whatsapp_text|urlencode) %}
+{% set cta = "Записаться в WhatsApp" %}
 {% set tel = "tel:" ~ c.phone|replace(" ", "") %}
 {% set gis = c.branches[0].gis %}
 
 <header class="top">
-  <a class="logo" href="#top" aria-label="{{ c.name }} — на главную"><span class="logo-mark">{{ ico(c.logo_icon) }}</span>{{ c.name }}</a>
+  {% if logo_svg %}<a class="logo logo-img" href="#top" aria-label="{{ c.name }}, на главную">{{ logo_svg }}</a>
+  {% else %}<a class="logo" href="#top" aria-label="{{ c.name }}, на главную"><span class="logo-mark">{{ ico(c.logo_icon) }}</span>{{ c.name }}</a>{% endif %}
   <nav class="pill-nav" aria-label="Разделы">
-    <a href="#services">Услуги</a><a href="#why">Почему мы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    <a href="#services">Услуги</a><a href="#why">Почему мы</a>{% if c.steps is defined %}<a href="#book">Как записаться</a>{% endif %}<a href="#contacts">Контакты</a>
   </nav>
-  <a class="btn btn-dark" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("message") }}Записаться</a>
+  <a class="btn btn-dark" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("whatsapp") }}{{ cta }}</a>
 </header>
 
 <main id="top">
@@ -204,7 +291,7 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
     <div class="hero-copy">
       <h1><span>{{ c.hero.line1 }}</span><em>{{ c.hero.line2 }}</em></h1>
       <div class="hero-btns">
-        <a class="btn btn-dark" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("message") }}Записаться в WhatsApp</a>
+        <a class="btn btn-dark" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("whatsapp") }}{{ cta }}</a>
         <a class="btn btn-outline" href="{{ tel }}">{{ ico("phone") }}Позвонить</a>
       </div>
     </div>
@@ -213,59 +300,90 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
     <div class="big big-left glass">
       <span class="tile tile-42">{{ ico(c.hero.big_card.icon) }}</span>
       <h3>{{ c.hero.big_card.title }}</h3>
-      <p>{{ c.hero.big_card.text }}</p>
+      {% if c.hero.big_card.text is defined %}<p>{{ c.hero.big_card.text }}</p>{% endif %}
     </div>
     <a class="big big-right glass" href="{{ gis }}/tab/reviews" target="_blank" rel="noopener">
       <span class="stars" aria-hidden="true">{% for i in range(5) %}{{ ico("star") }}{% endfor %}</span>
       <h3>{{ "%.1f"|format(c.rating) }} в 2ГИС</h3>
-      <p>{{ c.reviews_note }}</p>
+      {% if c.reviews_note is defined %}<p>{{ c.reviews_note }}</p>{% endif %}
     </a>
     {% for card in c.hero.cards %}
-    <div class="fcard f{{ loop.index }} glass">
+    <a class="fcard f{{ loop.index }} glass" href="{{ wa_for(card.get('ask') or card.title|lower) }}" target="_blank" rel="noopener">
       <span class="tile tile-42">{{ ico(card.icon) }}</span>
-      <span><b>{{ card.title }}</b><small>{{ card.text }}</small></span>
-    </div>
+      <span><b>{{ card.title }}</b>{% if card.text is defined %}<small>{{ card.text }}</small>{% endif %}</span>
+      <span class="sr">, записаться в WhatsApp</span>
+    </a>
     {% endfor %}
   </div>
 </section>
 
-<section class="sec services" id="services">
+<section class="sec" id="services">
   <div class="wrap">
-    <h2 class="h2">{{ c.services_title }}</h2>
-    <div class="grid3">
-      {% for s in c.services %}
-      <div class="svc"><span class="tile tile-56">{{ ico(s.icon) }}</span><h3>{{ s.title }}</h3></div>
-      {% endfor %}
+    <div class="sec-head rv">
+      <h2 class="h2">{{ c.services_title }}</h2>
+      {% if c.services_hint is defined %}<p class="lead">{{ c.services_hint }}</p>{% endif %}
     </div>
+    <ul class="svc-list">
+      {% for s in c.services %}
+      <li class="rv" style="--d:{{ loop.index0 * 50 }}ms">
+        <a class="svc" href="{{ wa_for(s.title|lower) }}" target="_blank" rel="noopener">
+          <span class="tile tile-48">{{ ico(s.icon) }}</span>
+          <h3>{{ s.title }}</h3>
+          <span class="go">{{ ico("whatsapp") }}<span>Записаться</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
 <section class="sec" id="why">
-  <div class="wrap why">
-    <h2 class="h2">{{ c.why_title }}</h2>
-    <div class="feats">
-      {% for f in c.features %}
-      <div class="feat"><span class="tile tile-48">{{ ico(f.icon) }}</span><h3>{{ f.title }}</h3></div>
-      {% endfor %}
+  <div class="wrap">
+    <div class="proof">
+      <div class="rv">
+        <h2 class="h2">{{ c.why_title }}</h2>
+        <div class="score">
+          <span class="num">{{ "%.1f"|format(c.rating) }}</span>
+          <div>
+            <span class="stars" role="img" aria-label="Рейтинг {{ c.rating }} из 5">{% for i in range(5) %}{{ ico("star") }}{% endfor %}</span>
+            <p>{{ c.reviews }} {{ c.reviews|plural("отзыв", "отзыва", "отзывов") }} в 2ГИС</p>
+          </div>
+        </div>
+        <a class="btn btn-white" href="{{ gis }}/tab/reviews" target="_blank" rel="noopener">{{ ico("arrow") }}Читать отзывы в 2ГИС</a>
+      </div>
+      <ul class="facts">
+        {% for f in c.features %}
+        <li class="fact rv" style="--d:{{ loop.index0 * 60 }}ms">
+          <span class="tile tile-48">{{ ico(f.icon) }}</span>
+          <div><h3>{{ f.title }}</h3>{% if f.text is defined %}<p>{{ f.text }}</p>{% endif %}</div>
+        </li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="band-sec" id="reviews">
+{% if c.steps is defined %}
+<section class="sec" id="book">
   <div class="wrap">
-    <div class="band">
-      <div class="score">
-        <span class="num">{{ "%.1f"|format(c.rating) }}</span>
-        <div><span class="stars" aria-label="Рейтинг {{ c.rating }} из 5">{% for i in range(5) %}{{ ico("star") }}{% endfor %}</span><p>{{ c.reviews }} отзывов в 2ГИС</p></div>
-      </div>
-      <a class="btn btn-white" href="{{ gis }}/tab/reviews" target="_blank" rel="noopener">{{ ico("arrow") }}Читать отзывы в 2ГИС</a>
-    </div>
+    <h2 class="h2 rv">{{ c.steps_title|default("Как записаться") }}</h2>
+    <ol class="steps">
+      {% for s in c.steps %}
+      <li class="step rv" style="--d:{{ loop.index0 * 80 }}ms">
+        <span class="num-dot">{% if loop.first %}{{ ico("whatsapp") }}<span class="sr">Шаг 1</span>{% else %}{{ loop.index }}{% endif %}</span>
+        <h3>{{ s.title }}</h3>
+        {% if s.text is defined %}<p>{{ s.text }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="rv"><a class="btn btn-wa btn-lg" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("whatsapp") }}{{ cta }}</a></div>
   </div>
 </section>
+{% endif %}
 
 <section class="sec" id="contacts">
   <div class="wrap contacts">
-    <div>
+    <div class="rv">
       <h2 class="h2">Как нас найти</h2>
       <div class="clist">
         <div class="crow"><span class="tile tile-48">{{ ico("pin") }}</span><span>{{ c.branches|map(attribute="address")|join(" и ") }}</span></div>
@@ -274,7 +392,7 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
         {% if c.instagram %}<a class="crow" href="https://instagram.com/{{ c.instagram }}" target="_blank" rel="noopener"><span class="tile tile-48">{{ ico("instagram") }}</span><span>@{{ c.instagram }}</span></a>{% endif %}
       </div>
       <div class="cbtns">
-        <a class="btn btn-wa" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("message") }}Написать в WhatsApp</a>
+        <a class="btn btn-wa" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("whatsapp") }}{{ cta }}</a>
         <a class="btn btn-outline" href="{{ gis }}" target="_blank" rel="noopener">{{ ico("pin") }}Открыть в 2ГИС</a>
       </div>
     </div>
@@ -293,7 +411,7 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
   </div>
 </footer>
 
-<a class="fab" href="{{ wa }}" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">{{ ico("message") }}</a>
+<a class="wa-float" href="{{ wa }}" target="_blank" rel="noopener">{{ ico("whatsapp") }}<span>{{ cta }}</span></a>
 
 <script>
 (function () {
@@ -304,22 +422,22 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var CX = 720, CY = 620, RX = 380, RY = 120;   // как у .ring в разметке
   var LAP = 36;                                  // секунд на полный круг
-  var angle = 0, last = 0, raf = 0, hover = false, onScreen = true, sizes = [];
+  var angle = 0, last = 0, raf = 0, hold = 0, onScreen = true, sizes = [];
 
   function place(t) {
     cards.forEach(function (el, i) {
       var th = angle + i * Math.PI / 2 + Math.PI / 4;
-      var s = Math.sin(th), c = Math.cos(th), near = (1 + c) / 2;   // near: 1 — спереди, 0 — сзади
+      var s = Math.sin(th), c = Math.cos(th), near = (1 + c) / 2;   // near: 1 спереди, 0 сзади
       var bob = still.matches ? 0 : Math.sin(t / 800 + i * 1.7) * 6;
       var x = CX + RX * s - sizes[i][0] / 2, y = CY + RY * c - sizes[i][1] / 2 + bob;
       el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) perspective(900px) rotateY(' +
         (s * 24).toFixed(2) + 'deg) rotate(' + (-s * 5).toFixed(2) + 'deg) scale(' + (0.78 + 0.22 * near).toFixed(3) + ')';
       el.style.opacity = (0.55 + 0.45 * near).toFixed(3);
-      el.style.zIndex = c >= 0 ? 5 : 1;            // задняя половина орбиты — за картинкой
+      el.style.zIndex = c >= 0 ? 5 : 1;            // задняя половина орбиты: за картинкой
     });
   }
   function frame(t) {
-    if (last && !hover) angle += (t - last) / 1000 * 2 * Math.PI / LAP;
+    if (last && !hold) angle += (t - last) / 1000 * 2 * Math.PI / LAP;
     last = t;
     place(t);
     raf = requestAnimationFrame(frame);
@@ -337,27 +455,46 @@ footer{background:var(--ink);color:#fff;padding:32px 0}
     measure();
     if (still.matches || !onScreen) place(0); else raf = requestAnimationFrame(frame);
   }
-  cards.forEach(function (el) {
-    el.addEventListener('mouseenter', function () { hover = true; });   // пауза, чтобы прочитать
-    el.addEventListener('mouseleave', function () { hover = false; });
+  cards.forEach(function (el) {                   // пауза под мышкой и при фокусе с клавиатуры, чтобы нажать
+    el.addEventListener('mouseenter', function () { hold++; });
+    el.addEventListener('mouseleave', function () { hold = Math.max(0, hold - 1); });
+    el.addEventListener('focus', function () { hold++; });
+    el.addEventListener('blur', function () { hold = Math.max(0, hold - 1); });
   });
-  if ('IntersectionObserver' in window && stage) {
-    new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; run(); }).observe(stage);
-  }
+  var hasIO = 'IntersectionObserver' in window;
+  if (hasIO && stage) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; run(); }).observe(stage);
   [desk, still].forEach(function (m) { m.addEventListener ? m.addEventListener('change', run) : m.addListener(run); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   run();
 
-  // highlight current section in the pill nav
+  // ---- плавающая кнопка WhatsApp: видна, как только кнопки первого экрана ушли вверх ----
+  var fl = document.querySelector('.wa-float'), hb = document.querySelector('.hero-btns');
+  if (fl && hb && hasIO) {
+    new IntersectionObserver(function (es) {
+      var e = es[0];
+      fl.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(hb);
+  }
+
+  // ---- появление блоков при прокрутке ----
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if (hasIO) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { ro.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  // ---- подсветка текущего раздела в меню ----
   var links = document.querySelectorAll('.pill-nav a');
-  if ('IntersectionObserver' in window && links.length) {
+  if (hasIO && links.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['services', 'why', 'reviews', 'contacts'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    ['services', 'why', 'book', 'contacts'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 })();
 </script>
